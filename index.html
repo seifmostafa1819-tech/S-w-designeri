@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAIF WALEED | SW Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600&family=Sora:wght@200;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08080D;--card:#11111A;--p:#8B5CF6;--b:#3B82F6;--t:#F5F5F7;--line:#f5f5f71a;--grad:linear-gradient(110deg,var(--p),var(--b))}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;color-scheme:dark}
+body{background:var(--bg);color:var(--t);font:300 17px/1.7 Manrope,sans-serif;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:Sora,sans-serif;line-height:1.1}
+h1{font-size:clamp(2.5rem,8vw,7rem);font-weight:200;letter-spacing:-.04em;max-width:13ch}
+h2{font-size:clamp(2rem,5vw,4rem);font-weight:200;margin-bottom:48px}
+h3{font-size:1.25rem;font-weight:400}
+section{padding:120px 7vw;position:relative}
+p{max-width:58ch;color:#f5f5f7b3}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--b);outline-offset:4px}
+.btn{display:inline-block;background:none;border:1px solid var(--line);color:var(--t);padding:15px 32px;border-radius:50px;font:600 .9rem Manrope,sans-serif;cursor:pointer;transition:transform .3s,box-shadow .3s}
+.btn:hover{box-shadow:0 0 40px #8b5cf680}
+.solid{background:var(--grad);border:0}
+#intro{position:fixed;inset:0;z-index:50;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;text-align:center;transition:clip-path 1.1s cubic-bezier(.8,0,.2,1);clip-path:inset(0)}
+#intro.out{clip-path:inset(0 0 100% 0)}
+#intro::before{content:"";position:absolute;top:-30%;left:50%;width:18vw;height:160%;background:linear-gradient(90deg,transparent,#8b5cf633,#3b82f626,transparent);filter:blur(30px);animation:beam 4s ease-in-out infinite alternate}
+#intro>*{position:relative}
+@keyframes beam{from{transform:translateX(-220%) rotate(18deg)}to{transform:translateX(120%) rotate(18deg)}}
+.mono{font:200 clamp(4rem,16vw,9rem) Sora;letter-spacing:-.1em;background:var(--grad);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 30px #8b5cf699);animation:mono 1.8s both}
+@keyframes mono{from{opacity:0;letter-spacing:.4em;filter:blur(20px)}}
+.name{font:400 clamp(1.3rem,5vw,2.6rem) Sora;letter-spacing:.3em;text-shadow:0 0 30px #3b82f6}
+.name span{display:inline-block;opacity:0;animation:up .7s forwards}
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.fade{opacity:0;animation:up 1s 2.2s forwards}
+nav{position:fixed;z-index:20;top:14px;left:50%;transform:translateX(-50%);display:flex;gap:clamp(12px,3vw,36px);padding:12px 26px;border-radius:50px;border:1px solid transparent;font-size:.72rem;font-weight:600;white-space:nowrap;transition:.4s}
+nav.on{background:#11111a99;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:var(--line)}
+nav a.active{color:var(--p)}
+#home{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:32px;overflow:hidden}
+.orb{position:absolute;width:55vmax;height:55vmax;border-radius:50%;right:-18vmax;top:-10vmax;background:radial-gradient(circle,#8b5cf655,#3b82f622 45%,transparent 70%);animation:drift 12s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(-10vw,14vh) scale(1.15)}}
+.ring{position:absolute;right:10vw;bottom:14vh;width:22vmin;height:22vmin;border:1px solid #8b5cf666;border-radius:50%;animation:drift 8s ease-in-out infinite alternate}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity 1s,transform 1.2s cubic-bezier(.34,1.56,.64,1)}.reveal.in{opacity:1;transform:none}
+.skills{display:flex;flex-wrap:wrap;gap:10px 40px;margin-top:48px;list-style:none;font:200 clamp(1.4rem,3vw,2.4rem) Sora}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px}
+.filters .active{background:var(--t);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px}
+.work{aspect-ratio:4/5;border:0;border-radius:6px;overflow:hidden;position:relative;cursor:pointer;background:var(--card);color:var(--t);text-align:left}
+.art{position:absolute;inset:0;background:radial-gradient(circle at var(--x,30%) 25%,#8b5cf6aa,transparent 55%),radial-gradient(circle at 80% 90%,#3b82f688,transparent 55%),var(--card);background-size:cover;display:grid;place-items:center;font:200 6rem Sora;color:#fff3;transition:transform .8s}
+.work:hover .art{transform:scale(1.08)}
+.work h3{position:absolute;left:24px;bottom:22px;transition:.4s}.work:hover h3{transform:translateY(-10px)}
+dialog{margin:auto;width:100vw;height:100dvh;max-width:none;max-height:none;border:0;background:#08080df5;color:var(--t);padding:24px}
+dialog[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;animation:up .5s}
+#view{position:relative;width:min(90vw,520px);aspect-ratio:4/5;max-height:65vh}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px}
+.card{padding:34px;background:var(--card);border:1px solid var(--line);border-radius:18px;transition:transform .25s,border-color .25s;cursor:pointer;color:var(--t);text-align:left;font:inherit}
+.card:hover{border-color:var(--p)}
+.card i{display:block;width:40px;height:2px;background:var(--grad);margin-bottom:40px}
+form{display:grid;gap:16px;max-width:620px;width:100%}
+input,select,textarea{width:100%;background:var(--card);border:1px solid var(--line);color:var(--t);padding:16px;border-radius:12px;font:400 16px Manrope,sans-serif}
+#glow,#dot{position:fixed;left:0;top:0;pointer-events:none;border-radius:50%;z-index:60;display:none}
+#glow{width:360px;height:360px;margin:-180px;background:radial-gradient(circle,#8b5cf622,transparent 65%)}
+#dot{width:10px;height:10px;margin:-5px;background:var(--t);mix-blend-mode:difference}
+@media(pointer:fine){ #glow,#dot{display:block}}
+footer{padding:40px 7vw;border-top:1px solid var(--line);font-size:.85rem}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="intro">
+  <div class="mono">SW</div>
+  <div class="name" aria-label="Saif Waleed"><span style="animation-delay:0.8s">S</span><span style="animation-delay:0.9s">A</span><span style="animation-delay:1.0s">I</span><span style="animation-delay:1.1s">F</span><span style="animation-delay:1.2000000000000002s">&nbsp;</span><span style="animation-delay:1.3s">W</span><span style="animation-delay:1.4000000000000001s">A</span><span style="animation-delay:1.5s">L</span><span style="animation-delay:1.6s">E</span><span style="animation-delay:1.7000000000000002s">E</span><span style="animation-delay:1.8s">D</span></div>
+  <p class="fade">CREATIVE DESIGNER &amp; DIGITAL ARTIST</p>
+  <button class="btn fade magnet" id="enter">EXPLORE PORTFOLIO</button>
+</div>
+<div id="glow"></div><div id="dot"></div>
+<nav id="nav"><a href="#home">HOME</a><a href="#about">ABOUT</a><a href="#work">WORK</a><a href="#services">SERVICES</a><a href="#contact">CONTACT</a></nav>
+<main>
+<section id="home">
+  <div class="orb" data-speed=".3"></div><div class="ring"></div>
+  <h1 class="reveal">DESIGNING IDEAS INTO VISUAL EXPERIENCES.</h1>
+  <p class="reveal">I'm Saif Waleed, a graphic designer creating memorable visual identities and digital experiences.</p>
+  <a class="btn solid magnet" href="#work">View my work</a>
+</section>
+<section id="about" class="reveal">
+  <h2>Design with intention.</h2>
+  <p>I turn ideas into clear, distinctive visuals, from the first logo sketch to the final post.</p>
+  <ul class="skills"><li>Logo Design</li><li>Brand Identity</li><li>Social Media</li><li>Advertising</li><li>Business Cards</li><li>CV Design</li><li>Visual Content</li></ul>
+</section>
+<section id="work">
+  <h2>Selected work</h2>
+  <div class="filters"><button class="btn active" data-f="All">All</button><button class="btn " data-f="Identity">Identity</button><button class="btn " data-f="Social">Social</button><button class="btn " data-f="Print">Print</button><button class="btn " data-f="Custom">Custom</button></div>
+  <div class="grid">
+    <button class="work" data-cat="Identity" data-name="Logo Design">
+      <div class="art" style="--x:23%;background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiM4QjVDRjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzQjgyRjYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3Atb3BhY2l0eT0iMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1vcGFjaXR5PSIuODUiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjUwMCIgcng9IjAiIGZpbGw9IiMxMTExMUEiIC8+PGNpcmNsZSBjeD0iMjAwIiBjeT0iMjEwIiByPSI5NSIgZmlsbD0idXJsKCNnKSIgLz48cGF0aCBkPSJNMTA1IDIxMFExNTMgMTUwIDIwMCAyMTBUMjk1IDIxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRjVGNUY3IiBzdHJva2Utd2lkdGg9IjE2Ii8+PHRleHQgeD0iMjAwIiB5PSIzNzUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSI0NiIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iI0Y1RjVGNyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgbGV0dGVyLXNwYWNpbmc9IjE4Ij5OT1ZBPC90ZXh0PjxyZWN0IHg9IjAiIHk9IjQwMCIgd2lkdGg9IjQwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIwIiBmaWxsPSJ1cmwoI3MpIiAvPjwvc3ZnPg==')"></div>
+      <h3>Logo Design</h3>
+    </button>
+    <button class="work" data-cat="Identity" data-name="Brand Identity">
+      <div class="art" style="--x:46%;background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiM4QjVDRjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzQjgyRjYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3Atb3BhY2l0eT0iMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1vcGFjaXR5PSIuODUiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjUwMCIgcng9IjAiIGZpbGw9IiMxZjQwMzciIC8+PHJlY3QgeD0iNTAiIHk9IjYwIiB3aWR0aD0iMTkwIiBoZWlnaHQ9IjI2MCIgcng9IjgiIGZpbGw9IiNmMmU4ZDUiIC8+PHRleHQgeD0iMTQ1IiB5PSIyMDAiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhIiBmb250LXNpemU9IjY0IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMWY0MDM3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBsZXR0ZXItc3BhY2luZz0iMCI+by48L3RleHQ+PHJlY3QgeD0iMTc1IiB5PSIxOTAiIHdpZHRoPSIxODAiIGhlaWdodD0iMTIwIiByeD0iOCIgZmlsbD0iI2UwN2EzZiIgLz48dGV4dCB4PSIyNjUiIHk9IjI2MiIgZm9udC1mYW1pbHk9Ikdlb3JnaWEiIGZvbnQtc2l6ZT0iMzAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNGNUY1RjciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGxldHRlci1zcGFjaW5nPSIwIj5vbGVhPC90ZXh0PjxjaXJjbGUgY3g9IjEwMCIgY3k9IjM3MCIgcj0iNDUiIGZpbGw9IiNlMDdhM2YiIC8+PHJlY3QgeD0iMTc1IiB5PSIzMzAiIHdpZHRoPSIxODAiIGhlaWdodD0iODAiIHJ4PSI4IiBmaWxsPSIjZjJlOGQ1IiAvPjx0ZXh0IHg9IjI2NSIgeT0iMzc4IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxZjQwMzciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGxldHRlci1zcGFjaW5nPSIzIj5PTElWRSBIT1VTRTwvdGV4dD48cmVjdCB4PSIwIiB5PSI0MDAiIHdpZHRoPSI0MDAiIGhlaWdodD0iMTAwIiByeD0iMCIgZmlsbD0idXJsKCNzKSIgLz48L3N2Zz4=')"></div>
+      <h3>Brand Identity</h3>
+    </button>
+    <button class="work" data-cat="Identity" data-name="Personal Branding">
+      <div class="art" style="--x:69%;background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiM4QjVDRjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzQjgyRjYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3Atb3BhY2l0eT0iMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1vcGFjaXR5PSIuODUiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjUwMCIgcng9IjAiIGZpbGw9IiNlOWU0ZGMiIC8+PGNpcmNsZSBjeD0iMjAwIiBjeT0iMTkwIiByPSIxMjAiIGZpbGw9IiNjNDUyMmQiIC8+PGNpcmNsZSBjeD0iMjAwIiBjeT0iMTY1IiByPSI0OCIgZmlsbD0iIzA4MDgwRCIgLz48cGF0aCBkPSJNMTA1IDI5MFEyMDAgMTcwIDI5NSAyOTBaIiBmaWxsPSIjMDgwODBEIiAvPjx0ZXh0IHg9IjIwMCIgeT0iMzcwIiBmb250LWZhbWlseT0iR2VvcmdpYSIgZm9udC1zaXplPSI0NCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzA4MDgwRCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgbGV0dGVyLXNwYWNpbmc9IjAiPkxpbmEgQWRlbDwvdGV4dD48dGV4dCB4PSIyMDAiIHk9IjQwMCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEzIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMDgwODBEIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBsZXR0ZXItc3BhY2luZz0iNiI+UEhPVE9HUkFQSEVSPC90ZXh0PjxyZWN0IHg9IjAiIHk9IjQwMCIgd2lkdGg9IjQwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIwIiBmaWxsPSJ1cmwoI3MpIiAvPjwvc3ZnPg==')"></div>
+      <h3>Personal Branding</h3>
+    </button>
+    <button class="work" data-cat="Print" data-name="CV / Resume Design">
+      <div class="art" style="--x:2%;background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiM4QjVDRjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzQjgyRjYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3Atb3BhY2l0eT0iMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1vcGFjaXR5PSIuODUiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjUwMCIgcng9IjAiIGZpbGw9IiMyYjJkNDIiIC8+PHJlY3QgeD0iNjUiIHk9IjQwIiB3aWR0aD0iMjcwIiBoZWlnaHQ9IjM5MCIgcng9IjQiIGZpbGw9IiNmZmYiIC8+PHJlY3QgeD0iNjUiIHk9IjQwIiB3aWR0aD0iOTAiIGhlaWdodD0iMzkwIiByeD0iMCIgZmlsbD0iI2VmODM1NCIgLz48Y2lyY2xlIGN4PSIxMTAiIGN5PSI5NSIgcj0iMjgiIGZpbGw9IiNmZmYiIC8+PHRleHQgeD0iMjQ1IiB5PSI5MCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMmIyZDQyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBsZXR0ZXItc3BhY2luZz0iMCI+T01BUiBOLjwvdGV4dD48dGV4dCB4PSIyNDUiIHk9IjExMiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjExIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjNzc3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBsZXR0ZXItc3BhY2luZz0iMCI+UHJvZHVjdCBEZXNpZ25lcjwvdGV4dD48cmVjdCB4PSIxNzUiIHk9IjE0NSIgd2lkdGg9IjcwIiBoZWlnaHQ9IjciIHJ4PSIzIiBmaWxsPSIjMmIyZDQyIiAvPjxyZWN0IHg9IjE3NSIgeT0iMTY5IiB3aWR0aD0iMTQwIiBoZWlnaHQ9IjciIHJ4PSIzIiBmaWxsPSIjY2ZkMmRjIiAvPjxyZWN0IHg9IjE3NSIgeT0iMTkzIiB3aWR0aD0iMTQwIiBoZWlnaHQ9IjciIHJ4PSIzIiBmaWxsPSIjY2ZkMmRjIiAvPjxyZWN0IHg9IjE3NSIgeT0iMjE3IiB3aWR0aD0iMTQwIiBoZWlnaHQ9IjciIHJ4PSIzIiBmaWxsPSIjY2ZkMmRjIiAvPjxyZWN0IHg9IjE3NSIgeT0iMjQxIiB3aWR0aD0iNzAiIGhlaWdodD0iNyIgcng9IjMiIGZpbGw9IiMyYjJkNDIiIC8+PHJlY3QgeD0iMTc1IiB5PSIyNjUiIHdpZHRoPSIxNDAiIGhlaWdodD0iNyIgcng9IjMiIGZpbGw9IiNjZmQyZGMiIC8+PHJlY3QgeD0iMTc1IiB5PSIyODkiIHdpZHRoPSIxNDAiIGhlaWdodD0iNyIgcng9IjMiIGZpbGw9IiNjZmQyZGMiIC8+PHJlY3QgeD0iMTc1IiB5PSIzMTMiIHdpZHRoPSIxNDAiIGhlaWdodD0iNyIgcng9IjMiIGZpbGw9IiNjZmQyZGMiIC8+PHJlY3QgeD0iMTc1IiB5PSIzMzciIHdpZHRoPSI3MCIgaGVpZ2h0PSI3IiByeD0iMyIgZmlsbD0iIzJiMmQ0MiIgLz48cmVjdCB4PSIxNzUiIHk9IjM2MSIgd2lkdGg9IjE0MCIgaGVpZ2h0PSI3IiByeD0iMyIgZmlsbD0iI2NmZDJkYyIgLz48cmVjdCB4PSIxNzUiIHk9IjM4NSIgd2lkdGg9IjE0MCIgaGVpZ2h0PSI3IiByeD0iMyIgZmlsbD0iI2NmZDJkYyIgLz48cmVjdCB4PSI4MCIgeT0iMTUwIiB3aWR0aD0iNjAiIGhlaWdodD0iNiIgcng9IjMiIGZpbGw9IiNmZmYiIC8+PHJlY3QgeD0iODAiIHk9IjE3MiIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYiIHJ4PSIzIiBmaWxsPSIjZmZmIiAvPjxyZWN0IHg9IjgwIiB5PSIxOTQiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2IiByeD0iMyIgZmlsbD0iI2ZmZiIgLz48cmVjdCB4PSI4MCIgeT0iMjE2IiB3aWR0aD0iNjAiIGhlaWdodD0iNiIgcng9IjMiIGZpbGw9IiNmZmYiIC8+PHJlY3QgeD0iODAiIHk9IjIzOCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjYiIHJ4PSIzIiBmaWxsPSIjZmZmIiAvPjxyZWN0IHg9IjgwIiB5PSIyNjAiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2IiByeD0iMyIgZmlsbD0iI2ZmZiIgLz48cmVjdCB4PSI4MCIgeT0iMjgyIiB3aWR0aD0iNjAiIGhlaWdodD0iNiIgcng9IjMiIGZpbGw9IiNmZmYiIC8+PHJlY3QgeD0iMCIgeT0iNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjEwMCIgcng9IjAiIGZpbGw9InVybCgjcykiIC8+PC9zdmc+')"></div>
+      <h3>CV / Resume Design</h3>
+    </button>
+    <button class="work" data-cat="Print" data-name="Business Cards">
+      <div class="art" style="--x:25%;background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiM4QjVDRjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzQjgyRjYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3Atb3BhY2l0eT0iMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1vcGFjaXR5PSIuODUiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjUwMCIgcng9IjAiIGZpbGw9IiNjZmM4YmQiIC8+PGcgdHJhbnNmb3JtPSJyb3RhdGUoLTEyIDIwMCAyMjApIj48cmVjdCB4PSI2MCIgeT0iMTEwIiB3aWR0aD0iMjUwIiBoZWlnaHQ9IjE0NSIgcng9IjEwIiBmaWxsPSIjMDgwODBEIiAvPjx0ZXh0IHg9IjE4NSIgeT0iMTk1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iNDAiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNGNUY1RjciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGxldHRlci1zcGFjaW5nPSI4Ij5BVExBUzwvdGV4dD48L2c+PGcgdHJhbnNmb3JtPSJyb3RhdGUoOCAyMDAgMjgwKSI+PHJlY3QgeD0iMTAwIiB5PSIyMzAiIHdpZHRoPSIyNTAiIGhlaWdodD0iMTQ1IiByeD0iMTAiIGZpbGw9IiNGNUY1RjciIC8+PHJlY3QgeD0iMTAwIiB5PSIyMzAiIHdpZHRoPSIxNCIgaGVpZ2h0PSIxNDUiIHJ4PSIwIiBmaWxsPSIjM0I4MkY2IiAvPjx0ZXh0IHg9IjEzNSIgeT0iMjk1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMwODA4MEQiIHRleHQtYW5jaG9yPSJzdGFydCIgbGV0dGVyLXNwYWNpbmc9IjAiPlNhcmEgRm91YWQ8L3RleHQ+PHRleHQgeD0iMTM1IiB5PSIzMjAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxMiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzY2NiIgdGV4dC1hbmNob3I9InN0YXJ0IiBsZXR0ZXItc3BhY2luZz0iNCI+QVJDSElURUNUPC90ZXh0PjwvZz48cmVjdCB4PSIwIiB5PSI0MDAiIHdpZHRoPSI0MDAiIGhlaWdodD0iMTAwIiByeD0iMCIgZmlsbD0idXJsKCNzKSIgLz48L3N2Zz4=')"></div>
+      <h3>Business Cards</h3>
+    </button>
+    <button class="work" data-cat="Social" data-name="Social Media Design">
+      <div class="art" style="--x:48%;background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiM4QjVDRjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzQjgyRjYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3Atb3BhY2l0eT0iMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1vcGFjaXR5PSIuODUiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjUwMCIgcng9IjAiIGZpbGw9IiNmZjVhNWYiIC8+PHRleHQgeD0iMjAwIiB5PSIxMTAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSI4NiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI0Y1RjVGNyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgbGV0dGVyLXNwYWNpbmc9IjAiPk1PVkU8L3RleHQ+PHRleHQgeD0iMjAwIiB5PSIxOTAiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSI4NiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2ZmZTY2ZCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgbGV0dGVyLXNwYWNpbmc9IjAiPk1PUkU8L3RleHQ+PGNpcmNsZSBjeD0iMjAwIiBjeT0iMzAwIiByPSI4NSIgZmlsbD0iIzFhMWEyZSIgLz48cGF0aCBkPSJNMTc1IDI1NUwyNTUgMzAwTDE3NSAzNDVaIiBmaWxsPSIjZmZlNjZkIiAvPjx0ZXh0IHg9IjIwMCIgeT0iNDI1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNGNUY1RjciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGxldHRlci1zcGFjaW5nPSI0Ij4zMCBEQVkgQ0hBTExFTkdFPC90ZXh0PjxyZWN0IHg9IjAiIHk9IjQwMCIgd2lkdGg9IjQwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIwIiBmaWxsPSJ1cmwoI3MpIiAvPjwvc3ZnPg==')"></div>
+      <h3>Social Media Design</h3>
+    </button>
+    <button class="work" data-cat="Social" data-name="Advertising Design">
+      <div class="art" style="--x:71%;background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiM4QjVDRjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzQjgyRjYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3Atb3BhY2l0eT0iMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1vcGFjaXR5PSIuODUiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjUwMCIgcng9IjAiIGZpbGw9IiNmN2I4MDEiIC8+PHRleHQgeD0iMjAwIiB5PSI5MCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjU4IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMWIxYjFlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBsZXR0ZXItc3BhY2luZz0iMCI+U1RBWTwvdGV4dD48dGV4dCB4PSIyMDAiIHk9IjE1MCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjU4IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMWIxYjFlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBsZXR0ZXItc3BhY2luZz0iMCI+Q09MRC48L3RleHQ+PHJlY3QgeD0iMTQ1IiB5PSIxODUiIHdpZHRoPSIxMTAiIGhlaWdodD0iMjE1IiByeD0iMjgiIGZpbGw9IiMxYjFiMWUiIC8+PHJlY3QgeD0iMTcyIiB5PSIxNjUiIHdpZHRoPSI1NiIgaGVpZ2h0PSIzMCIgcng9IjYiIGZpbGw9IiMxYjFiMWUiIC8+PHJlY3QgeD0iMTQ1IiB5PSIyNjAiIHdpZHRoPSIxMTAiIGhlaWdodD0iNzAiIHJ4PSIwIiBmaWxsPSIjZjE4NzAxIiAvPjx0ZXh0IHg9IjIwMCIgeT0iMzA0IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNGNUY1RjciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGxldHRlci1zcGFjaW5nPSIwIj5GUlNUPC90ZXh0PjxjaXJjbGUgY3g9Ijk1IiBjeT0iMzAwIiByPSIxMiIgZmlsbD0iI2ZmZiIgLz48Y2lyY2xlIGN4PSIzMTAiIGN5PSIyMzAiIHI9IjE4IiBmaWxsPSIjZmZmIiAvPjxyZWN0IHg9IjAiIHk9IjQwMCIgd2lkdGg9IjQwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIwIiBmaWxsPSJ1cmwoI3MpIiAvPjwvc3ZnPg==')"></div>
+      <h3>Advertising Design</h3>
+    </button>
+    <button class="work" data-cat="Print" data-name="Flyers & Posters">
+      <div class="art" style="--x:4%;background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiM4QjVDRjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzQjgyRjYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3Atb3BhY2l0eT0iMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1vcGFjaXR5PSIuODUiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjUwMCIgcng9IjAiIGZpbGw9IiMwODA4MEQiIC8+PGNpcmNsZSBjeD0iMjAwIiBjeT0iMjAwIiByPSIzMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2cpIiBzdHJva2Utd2lkdGg9IjkiLz48Y2lyY2xlIGN4PSIyMDAiIGN5PSIyMDAiIHI9IjU3IiBmaWxsPSJub25lIiBzdHJva2U9InVybCgjZykiIHN0cm9rZS13aWR0aD0iOCIvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjIwMCIgcj0iODQiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSI3Ii8+PGNpcmNsZSBjeD0iMjAwIiBjeT0iMjAwIiByPSIxMTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSI2Ii8+PGNpcmNsZSBjeD0iMjAwIiBjeT0iMjAwIiByPSIxMzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSI1Ii8+PGNpcmNsZSBjeD0iMjAwIiBjeT0iMjAwIiByPSIxNjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSI0Ii8+PHRleHQgeD0iMjAwIiB5PSIyMTgiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSI1NCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI0Y1RjVGNyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgbGV0dGVyLXNwYWNpbmc9IjAiPkpBWlo8L3RleHQ+PHRleHQgeD0iMjAwIiB5PSIzODUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIzMCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iI0Y1RjVGNyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgbGV0dGVyLXNwYWNpbmc9IjE0Ij5OSUdIVFM8L3RleHQ+PHRleHQgeD0iMjAwIiB5PSI0MTUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxMyIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI2FhYSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgbGV0dGVyLXNwYWNpbmc9IjQiPkZSSURBWSA5IFBNPC90ZXh0PjxyZWN0IHg9IjAiIHk9IjQwMCIgd2lkdGg9IjQwMCIgaGVpZ2h0PSIxMDAiIHJ4PSIwIiBmaWxsPSJ1cmwoI3MpIiAvPjwvc3ZnPg==')"></div>
+      <h3>Flyers & Posters</h3>
+    </button>
+    <button class="work" data-cat="Print" data-name="Restaurant Menus">
+      <div class="art" style="--x:27%;background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiM4QjVDRjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzQjgyRjYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3Atb3BhY2l0eT0iMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1vcGFjaXR5PSIuODUiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjUwMCIgcng9IjAiIGZpbGw9IiMzYTFmMWEiIC8+PHJlY3QgeD0iNTUiIHk9IjM1IiB3aWR0aD0iMjkwIiBoZWlnaHQ9IjQwMCIgcng9IjQiIGZpbGw9IiNmNmVmZTIiIC8+PHRleHQgeD0iMjAwIiB5PSIxMDAiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhIiBmb250LXNpemU9IjQyIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjN2EyZTFkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBsZXR0ZXItc3BhY2luZz0iMCI+VHJhdHRvcmlhPC90ZXh0PjxjaXJjbGUgY3g9IjIwMCIgY3k9IjEzNSIgcj0iOCIgZmlsbD0iIzdhMmUxZCIgLz48dGV4dCB4PSI4NSIgeT0iMTkwIiBmb250LWZhbWlseT0iR2VvcmdpYSIgZm9udC1zaXplPSIxOSIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzNhMWYxYSIgdGV4dC1hbmNob3I9InN0YXJ0IiBsZXR0ZXItc3BhY2luZz0iMCI+TWFyZ2hlcml0YTwvdGV4dD48dGV4dCB4PSIzMTUiIHk9IjE5MCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjN2EyZTFkIiB0ZXh0LWFuY2hvcj0iZW5kIiBsZXR0ZXItc3BhY2luZz0iMCI+MTgwPC90ZXh0Pjx0ZXh0IHg9Ijg1IiB5PSIyMzUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhIiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjM2ExZjFhIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGxldHRlci1zcGFjaW5nPSIwIj5UYWdsaWF0ZWxsZTwvdGV4dD48dGV4dCB4PSIzMTUiIHk9IjIzNSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE3IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjN2EyZTFkIiB0ZXh0LWFuY2hvcj0iZW5kIiBsZXR0ZXItc3BhY2luZz0iMCI+MjIwPC90ZXh0Pjx0ZXh0IHg9Ijg1IiB5PSIyODAiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhIiBmb250LXNpemU9IjE5IiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjM2ExZjFhIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGxldHRlci1zcGFjaW5nPSIwIj5SaXNvdHRvPC90ZXh0Pjx0ZXh0IHg9IjMxNSIgeT0iMjgwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiM3YTJlMWQiIHRleHQtYW5jaG9yPSJlbmQiIGxldHRlci1zcGFjaW5nPSIwIj4yNDA8L3RleHQ+PHRleHQgeD0iODUiIHk9IjMyNSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMzYTFmMWEiIHRleHQtYW5jaG9yPSJzdGFydCIgbGV0dGVyLXNwYWNpbmc9IjAiPlRpcmFtaXN1PC90ZXh0Pjx0ZXh0IHg9IjMxNSIgeT0iMzI1IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiM3YTJlMWQiIHRleHQtYW5jaG9yPSJlbmQiIGxldHRlci1zcGFjaW5nPSIwIj4xMzA8L3RleHQ+PHRleHQgeD0iODUiIHk9IjM3MCIgZm9udC1mYW1pbHk9Ikdlb3JnaWEiIGZvbnQtc2l6ZT0iMTkiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMzYTFmMWEiIHRleHQtYW5jaG9yPSJzdGFydCIgbGV0dGVyLXNwYWNpbmc9IjAiPkVzcHJlc3NvPC90ZXh0Pjx0ZXh0IHg9IjMxNSIgeT0iMzcwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiM3YTJlMWQiIHRleHQtYW5jaG9yPSJlbmQiIGxldHRlci1zcGFjaW5nPSIwIj42MDwvdGV4dD48cmVjdCB4PSIwIiB5PSI0MDAiIHdpZHRoPSI0MDAiIGhlaWdodD0iMTAwIiByeD0iMCIgZmlsbD0idXJsKCNzKSIgLz48L3N2Zz4=')"></div>
+      <h3>Restaurant Menus</h3>
+    </button>
+    <button class="work" data-cat="Identity" data-name="Packaging Design">
+      <div class="art" style="--x:50%;background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiM4QjVDRjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzQjgyRjYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3Atb3BhY2l0eT0iMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1vcGFjaXR5PSIuODUiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjUwMCIgcng9IjAiIGZpbGw9IiNkOGUyZGMiIC8+PHBhdGggZD0iTTExMCAxMjBIMjkwTDMxMCA0MDBIOTBaIiBmaWxsPSIjMzU1ZTNiIiAvPjxyZWN0IHg9IjExMCIgeT0iODUiIHdpZHRoPSIxODAiIGhlaWdodD0iMzUiIHJ4PSIwIiBmaWxsPSIjMmE0YTJmIiAvPjxjaXJjbGUgY3g9IjIwMCIgY3k9IjI1MCIgcj0iNzAiIGZpbGw9IiNmNGQzNWUiIC8+PHRleHQgeD0iMjAwIiB5PSIyNjIiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhIiBmb250LXNpemU9IjM0IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMzU1ZTNiIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBsZXR0ZXItc3BhY2luZz0iMCI+QlVOTjwvdGV4dD48dGV4dCB4PSIyMDAiIHk9IjM2NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE0IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjRjVGNUY3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBsZXR0ZXItc3BhY2luZz0iNCI+Uk9BU1RFRCBDT0ZGRUU8L3RleHQ+PHJlY3QgeD0iMCIgeT0iNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjEwMCIgcng9IjAiIGZpbGw9InVybCgjcykiIC8+PC9zdmc+')"></div>
+      <h3>Packaging Design</h3>
+    </button>
+    <button class="work" data-cat="Social" data-name="YouTube Thumbnails">
+      <div class="art" style="--x:73%;background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiM4QjVDRjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzQjgyRjYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3Atb3BhY2l0eT0iMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1vcGFjaXR5PSIuODUiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjUwMCIgcng9IjAiIGZpbGw9IiMxMDAwMmIiIC8+PHJlY3QgeD0iMCIgeT0iMTAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjI1MCIgcng9IjAiIGZpbGw9InVybCgjZykiIC8+PHRleHQgeD0iMzAiIHk9IjE5MCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjU0IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjRjVGNUY3IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGxldHRlci1zcGFjaW5nPSIwIj5ERVNJR048L3RleHQ+PHRleHQgeD0iMzAiIHk9IjI1MCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjU0IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjZmZlNjAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGxldHRlci1zcGFjaW5nPSIwIj5TRUNSRVRTPC90ZXh0PjxjaXJjbGUgY3g9IjMyMCIgY3k9IjIwMCIgcj0iNDUiIGZpbGw9IiNmZmQ2YTUiIC8+PHBhdGggZD0iTTI1NSAzNTBRMzIwIDIxMCAzODUgMzUwWiIgZmlsbD0iIzA4MDgwRCIgLz48cmVjdCB4PSIzMCIgeT0iMjg1IiB3aWR0aD0iMTEwIiBoZWlnaHQ9IjM2IiByeD0iOCIgZmlsbD0iI2ZmMDA1NCIgLz48dGV4dCB4PSI4NSIgeT0iMzEwIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTgiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNGNUY1RjciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGxldHRlci1zcGFjaW5nPSIwIj5QQVJUIDE8L3RleHQ+PHJlY3QgeD0iMCIgeT0iNDAwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjEwMCIgcng9IjAiIGZpbGw9InVybCgjcykiIC8+PC9zdmc+')"></div>
+      <h3>YouTube Thumbnails</h3>
+    </button>
+    <button class="work" data-cat="Custom" data-name="Custom Graphic Design">
+      <div class="art" style="--x:6%;background-image:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNTAwIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiM4QjVDRjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMzQjgyRjYiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIHN0b3Atb3BhY2l0eT0iMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1vcGFjaXR5PSIuODUiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjUwMCIgcng9IjAiIGZpbGw9IiMwZDFiMmEiIC8+PGNpcmNsZSBjeD0iMTMwIiBjeT0iMTYwIiByPSI5MCIgZmlsbD0iIzhCNUNGNiIgLz48cmVjdCB4PSIxODAiIHk9IjE1MCIgd2lkdGg9IjE2MCIgaGVpZ2h0PSIxNjAiIHJ4PSIwIiBmaWxsPSIjM0I4MkY2IiBvcGFjaXR5PSIuODUiLz48cGF0aCBkPSJNODAgMzkwTDIwMCAyMjBMMzIwIDM5MFoiIGZpbGw9IiNmZjlmMWMiIG9wYWNpdHk9Ii45Ii8+PHRleHQgeD0iMjAwIiB5PSI3NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjI2IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjRjVGNUY3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBsZXR0ZXItc3BhY2luZz0iNSI+TUFLRSBJVCBZT1VSUzwvdGV4dD48cmVjdCB4PSIwIiB5PSI0MDAiIHdpZHRoPSI0MDAiIGhlaWdodD0iMTAwIiByeD0iMCIgZmlsbD0idXJsKCNzKSIgLz48L3N2Zz4=')"></div>
+      <h3>Custom Graphic Design</h3>
+    </button>
+  </div>
+</section>
+<section id="services">
+  <h2>What I can make for you</h2>
+  <div class="list">
+    <button class="card" data-name="Logo Design"><i></i><h3>Logo Design</h3><p>A mark that is simple, sharp and yours.</p></button>
+    <button class="card" data-name="Brand Identity"><i></i><h3>Brand Identity</h3><p>Logo, colour and type working as one system.</p></button>
+    <button class="card" data-name="Personal Branding"><i></i><h3>Personal Branding</h3><p>A visual presence that sounds like you.</p></button>
+    <button class="card" data-name="CV / Resume Design"><i></i><h3>CV / Resume Design</h3><p>A clear layout that gets read.</p></button>
+    <button class="card" data-name="Business Cards"><i></i><h3>Business Cards</h3><p>A first impression people keep.</p></button>
+    <button class="card" data-name="Social Media Design"><i></i><h3>Social Media Design</h3><p>Posts that stop the scroll and stay on brand.</p></button>
+    <button class="card" data-name="Advertising Design"><i></i><h3>Advertising Design</h3><p>Campaign visuals with one strong message.</p></button>
+    <button class="card" data-name="Flyers & Posters"><i></i><h3>Flyers & Posters</h3><p>Bold compositions for events and offers.</p></button>
+    <button class="card" data-name="Restaurant Menus"><i></i><h3>Restaurant Menus</h3><p>Menus that make choosing a pleasure.</p></button>
+    <button class="card" data-name="Packaging Design"><i></i><h3>Packaging Design</h3><p>Packaging that stands out on the shelf.</p></button>
+    <button class="card" data-name="YouTube Thumbnails"><i></i><h3>YouTube Thumbnails</h3><p>Clear, high-contrast frames that earn the click.</p></button>
+    <button class="card" data-name="Custom Graphic Design"><i></i><h3>Custom Graphic Design</h3><p>Have something else in mind? Let's make it.</p></button>
+  </div>
+</section>
+<section id="contact">
+  <h2>Start your project</h2>
+  <form id="order">
+    <select id="service" aria-label="Service" required><option value="">Choose a service</option><option>Logo Design</option><option>Brand Identity</option><option>Personal Branding</option><option>CV / Resume Design</option><option>Business Cards</option><option>Social Media Design</option><option>Advertising Design</option><option>Flyers & Posters</option><option>Restaurant Menus</option><option>Packaging Design</option><option>YouTube Thumbnails</option><option>Custom Graphic Design</option></select>
+    <textarea id="details" rows="5" aria-label="Project details" placeholder="Tell me about your project" required maxlength="1000"></textarea>
+    <button class="btn solid magnet">Send on WhatsApp</button>
+  </form>
+</section>
+</main>
+<footer>SAIF WALEED | SW DESIGNER</footer>
+<dialog id="modal"><div id="view"></div><h3 id="title"></h3><div><button class="btn solid" id="want">Order this design</button> <button class="btn" id="close">Close</button></div></dialog>
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const intro=$('#intro');
+const hide=()=>{intro.classList.add('out');try{sessionStorage.seen=1}catch{};setTimeout(()=>{intro.remove();$$('#home .reveal').forEach(e=>e.classList.add('in'))},1100)};
+$('#enter').onclick=hide;
+let seen;try{seen=sessionStorage.seen}catch{}
+if(seen){intro.remove();$$('#home .reveal').forEach(e=>e.classList.add('in'))}
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.1});
+$$('section.reveal').forEach(e=>io.observe(e));
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))}),{rootMargin:'-45% 0px -50%'});
+$$('section').forEach(s=>spy.observe(s));
+addEventListener('scroll',()=>{$('#nav').classList.toggle('on',scrollY>30);$$('[data-speed]').forEach(e=>e.style.translate=`0 ${scrollY*e.dataset.speed}px`)},{passive:true});
+if(matchMedia('(pointer:fine)').matches){
+  addEventListener('pointermove',e=>{for(const id of ['#glow','#dot'])$(id).style.transform=`translate(${e.clientX}px,${e.clientY}px)`});
+  const move=(sel,fn)=>$$(sel).forEach(el=>{el.onpointermove=e=>{const r=el.getBoundingClientRect();el.style.transform=fn((e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5)};el.onpointerleave=()=>el.style.transform=''});
+  move('.magnet',(x,y)=>`translate(${x*14}px,${y*10}px)`);
+  move('.card,.work',(x,y)=>`perspective(800px) rotateX(${-y*8}deg) rotateY(${x*8}deg)`);
+}
+$$('[data-f]').forEach(b=>b.onclick=()=>{$$('[data-f]').forEach(x=>x.classList.toggle('active',x===b));$$('.work').forEach(w=>w.hidden=b.dataset.f!=='All'&&w.dataset.cat!==b.dataset.f)});
+const pick=n=>{$('#service').value=n;$('#contact').scrollIntoView();};
+$$('.card').forEach(c=>c.onclick=()=>pick(c.dataset.name));
+let current;
+$$('.work').forEach(w=>w.onclick=()=>{current=w.dataset.name;$('#title').textContent=current;$('#view').replaceChildren(w.querySelector('.art').cloneNode(true));$('#modal').showModal()});
+$('#close').onclick=()=>$('#modal').close();
+$('#want').onclick=()=>{$('#modal').close();pick(current)};
+$('#order').onsubmit=e=>{e.preventDefault();const t=`Hello Saif, I'd like to order: ${$('#service').value}\n\nProject details:\n${$('#details').value}`;location.href=`https://wa.me/201033366250?text=${encodeURIComponent(t)}`};
+// Spring physics: elements lag behind the scroll, then bounce back
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const bodies=[...$$('h2,.work,.card,.skills li,.ring')].map((el,i)=>({el,y:0,v:0,k:.05+(i%4)*.012}));
+  let last=scrollY,raf=0,prev=0,acc=0;
+  const step=now=>{
+    acc+=Math.min(now-prev,64);prev=now;
+    let moving=false;
+    while(acc>=16){
+      acc-=16;
+      const push=Math.max(-60,Math.min(60,scrollY-last));last=scrollY;
+      for(const b of bodies){b.v+=push*.07-b.y*b.k;b.v*=.86;b.y+=b.v;}
+    }
+    for(const b of bodies){
+      if(Math.abs(b.y)+Math.abs(b.v)>.1)moving=true;else b.y=b.v=0;
+      b.el.style.translate=`0 ${b.y}px`;
+      b.el.style.rotate=`${b.el.matches('.work,.card')?b.y*.05*(b.k>.07?-1:1):0}deg`;
+    }
+    raf=moving?requestAnimationFrame(step):0;
+  };
+  addEventListener('scroll',()=>{if(!raf){prev=performance.now()-16;acc=0;raf=requestAnimationFrame(step)}},{passive:true});
+}
+</script>
+</body>
+</html>
